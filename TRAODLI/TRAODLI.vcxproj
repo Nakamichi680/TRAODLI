@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{B3F240A0-8185-41D3-845B-AB517534177A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>TRAODLI</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.17763.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>D:\AoD\C++\VISUAL C++\TRAODLI\TRAODLI;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>D:\AoD\C++\VISUAL C++\TRAODLI\TRAODLI;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>
+      </LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="concol.cpp" />
+    <ClCompile Include="Fatal_Error_Terminate.cpp" />
+    <ClCompile Include="MATH\CalcDistance3D.cpp" />
+    <ClCompile Include="MATH\CalculateFaceNormal.cpp" />
+    <ClCompile Include="MATH\CLN_Write_Collisions.cpp" />
+    <ClCompile Include="MATH\CrossProduct.cpp" />
+    <ClCompile Include="MATH\DegToRad.cpp" />
+    <ClCompile Include="MATH\DotProduct.cpp" />
+    <ClCompile Include="MATH\GetAngleBetweenTwoVec3.cpp" />
+    <ClCompile Include="MATH\RadToDeg.cpp" />
+    <ClCompile Include="MATH\RotateEulerXYZ.cpp" />
+    <ClCompile Include="MATH\TwoPointsToVec2.cpp" />
+    <ClCompile Include="MATH\TwoPointsToVec3.cpp" />
+    <ClCompile Include="MATH\VecNormalize.cpp" />
+    <ClCompile Include="MA\MA_ConvertMeshToVertices.cpp" />
+    <ClCompile Include="MA\MA_ApplyTransformsToMesh.cpp" />
+    <ClCompile Include="MA\MA_BuildTangentsBinormals.cpp" />
+    <ClCompile Include="MA\MA_ConvertMeshToVertices2.cpp" />
+    <ClCompile Include="MA\MA_LinkNodes.cpp" />
+    <ClCompile Include="MA\MA_BuildTriangleStrip.cpp" />
+    <ClCompile Include="MA\MA_BuildTrisList.cpp" />
+    <ClCompile Include="MA\MA_OptimizeVertices.cpp" />
+    <ClCompile Include="MA\MA_Parse_GroupId.cpp" />
+    <ClCompile Include="MA\MA_Parse_GroupParts.cpp" />
+    <ClCompile Include="MA\MA_Parse_Material.cpp" />
+    <ClCompile Include="MA\MA_Parse_ShadingEngine.cpp" />
+    <ClCompile Include="MA\MA_Triangulate.cpp" />
+    <ClCompile Include="MA\MA_Parse.cpp" />
+    <ClCompile Include="MA\MA_Parse_Camera.cpp" />
+    <ClCompile Include="MA\MA_Parse_ConnectAttr.cpp" />
+    <ClCompile Include="MA\MA_Parse_Layer.cpp" />
+    <ClCompile Include="MA\MA_Parse_Mesh.cpp" />
+    <ClCompile Include="MA\MA_Parse_Transform.cpp" />
+    <ClCompile Include="Misc_Functions.cpp" />
+    <ClCompile Include="OutMsgInterface.cpp" />
+    <ClCompile Include="STRIPER\Adjacency.cpp" />
+    <ClCompile Include="STRIPER\CustomArray.cpp" />
+    <ClCompile Include="STRIPER\RevisitedRadix.cpp" />
+    <ClCompile Include="STRIPER\Striper.cpp" />
+    <ClCompile Include="TRAODLI.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdafx.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="TRAODLI_IO_Init.cpp" />
+    <ClCompile Include="TRAOD\CLN\CLN_MeshToTriangles.cpp" />
+    <ClCompile Include="TRAOD\CLN\Export_COLLISIONS.cpp" />
+    <ClCompile Include="TRAOD\CLN\CLN_GetAttributeFromMaterial.cpp" />
+    <ClCompile Include="TRAOD\CLN\Triangle_AABB_intersect.cpp" />
+    <ClCompile Include="TRAOD\MSH\Export_MSH.cpp" />
+    <ClCompile Include="TRAOD\MSH\MSH_Write_Meshes.cpp" />
+    <ClCompile Include="TRAOD\ZONE\Export_OBJECTS.cpp" />
+    <ClCompile Include="TRAOD\ZONE\Export_ROOMS.cpp" />
+    <ClCompile Include="TRAOD\ZONE\isValidZoneName.cpp" />
+    <ClCompile Include="TRAOD\ZONE\ZONE_Write_Rooms.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Classes.h" />
+    <ClInclude Include="concol.h" />
+    <ClInclude Include="MATH\math_Functions.h" />
+    <ClInclude Include="MA\MA_Classes.h" />
+    <ClInclude Include="MA\MA_Functions.h" />
+    <ClInclude Include="Misc_Functions.h" />
+    <ClInclude Include="OutMsgInterface.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="STRIPER\Adjacency.h" />
+    <ClInclude Include="STRIPER\CustomArray.h" />
+    <ClInclude Include="STRIPER\RevisitedRadix.h" />
+    <ClInclude Include="STRIPER\Striper.h" />
+    <ClInclude Include="TRAOD\CLN\CLN_Functions.h" />
+    <ClInclude Include="TRAOD\CLN\CLN_Struct.h" />
+    <ClInclude Include="TRAOD\MSH\MSH_Functions.h" />
+    <ClInclude Include="TRAOD\RMX\RMX_Struct.h" />
+    <ClInclude Include="TRAOD\ZONE\ZONE_Functions.h" />
+    <ClInclude Include="TRAOD\ZONE\ZONE_Struct.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

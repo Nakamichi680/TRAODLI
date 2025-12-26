@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="File di origine">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="File di intestazione">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="File di risorse">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="File di origine\MA">
+      <UniqueIdentifier>{f184434f-e8a9-4b25-9f1b-c6398ef157a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di intestazione\Structures">
+      <UniqueIdentifier>{ee9eaa5d-b9dd-4516-aafc-4f6e21811d25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di intestazione\Functions">
+      <UniqueIdentifier>{3d02fea1-c548-4a2d-bf99-e81742372251}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di intestazione\Classes">
+      <UniqueIdentifier>{5b68f1c9-73f6-4af7-a860-c048c426bd34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\math">
+      <UniqueIdentifier>{81e03356-b953-4b36-b1e0-8599c80955df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD">
+      <UniqueIdentifier>{7e225fb6-3b98-4930-80a8-37f27756f933}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\ZONE">
+      <UniqueIdentifier>{69672f61-e6f7-4721-92c8-b7e6f743a2d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\Striper">
+      <UniqueIdentifier>{bfc35ab0-4f2b-4596-8fc6-db8861ac81e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\CLN">
+      <UniqueIdentifier>{b4001494-c394-4ab0-acec-bc2e5adcd8ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\MA\Parse">
+      <UniqueIdentifier>{f309bb91-79fc-45b1-9aba-1183df3cff16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\MSH">
+      <UniqueIdentifier>{03cef94b-9462-4696-9b51-d1782a1ca7c4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="TRAODLI.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\CrossProduct.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\TwoPointsToVec3.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\DotProduct.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\RadToDeg.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\GetAngleBetweenTwoVec3.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\CalcDistance3D.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\VecNormalize.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\ZONE_Write_Rooms.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Triangulate.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_BuildTangentsBinormals.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="OutMsgInterface.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="concol.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\TwoPointsToVec2.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_ApplyTransformsToMesh.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\RotateEulerXYZ.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\DegToRad.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="STRIPER\Adjacency.cpp">
+      <Filter>File di origine\Striper</Filter>
+    </ClCompile>
+    <ClCompile Include="STRIPER\CustomArray.cpp">
+      <Filter>File di origine\Striper</Filter>
+    </ClCompile>
+    <ClCompile Include="STRIPER\RevisitedRadix.cpp">
+      <Filter>File di origine\Striper</Filter>
+    </ClCompile>
+    <ClCompile Include="STRIPER\Striper.cpp">
+      <Filter>File di origine\Striper</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_BuildTriangleStrip.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_BuildTrisList.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="Misc_Functions.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\Triangle_AABB_intersect.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_ConvertMeshToVertices.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_OptimizeVertices.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_Camera.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_ConnectAttr.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_GroupId.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_Layer.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_Material.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_Mesh.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_Transform.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\MSH\Export_MSH.cpp">
+      <Filter>File di origine\TRAOD\MSH</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_LinkNodes.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\Export_ROOMS.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\Export_OBJECTS.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\MSH\MSH_Write_Meshes.cpp">
+      <Filter>File di origine\TRAOD\MSH</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAODLI_IO_Init.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="Fatal_Error_Terminate.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\isValidZoneName.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\Export_COLLISIONS.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\CLN_MeshToTriangles.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\CLN_GetAttributeFromMaterial.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\CalculateFaceNormal.cpp">
+      <Filter>File di origine\math</Filter>
+    </ClCompile>
+    <ClCompile Include="MATH\CLN_Write_Collisions.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_ShadingEngine.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Parse_GroupParts.cpp">
+      <Filter>File di origine\MA\Parse</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_ConvertMeshToVertices2.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MA\MA_Classes.h">
+      <Filter>File di intestazione\Classes</Filter>
+    </ClInclude>
+    <ClInclude Include="MA\MA_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>File di intestazione</Filter>
+    </ClInclude>
+    <ClInclude Include="MATH\math_functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="Classes.h">
+      <Filter>File di intestazione\Classes</Filter>
+    </ClInclude>
+    <ClInclude Include="Misc_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\ZONE\ZONE_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\ZONE\ZONE_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="concol.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="OutMsgInterface.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="STRIPER\Adjacency.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="STRIPER\CustomArray.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="STRIPER\RevisitedRadix.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="STRIPER\Striper.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CLN\CLN_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\MSH\MSH_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CLN\CLN_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\RMX\RMX_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
