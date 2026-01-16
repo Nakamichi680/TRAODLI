@@ -159,7 +159,6 @@
     <ClCompile Include="Fatal_Error_Terminate.cpp" />
     <ClCompile Include="MATH\CalcDistance3D.cpp" />
     <ClCompile Include="MATH\CalculateFaceNormal.cpp" />
-    <ClCompile Include="MATH\CLN_Write_Collisions.cpp" />
     <ClCompile Include="MATH\CrossProduct.cpp" />
     <ClCompile Include="MATH\DegToRad.cpp" />
     <ClCompile Include="MATH\DotProduct.cpp" />
@@ -202,6 +201,7 @@
     </ClCompile>
     <ClCompile Include="TRAODLI_IO_Init.cpp" />
     <ClCompile Include="TRAOD\CLN\CLN_MeshToTriangles.cpp" />
+    <ClCompile Include="TRAOD\CLN\CLN_Write_Collisions.cpp" />
     <ClCompile Include="TRAOD\CLN\Export_COLLISIONS.cpp" />
     <ClCompile Include="TRAOD\CLN\CLN_GetAttributeFromMaterial.cpp" />
     <ClCompile Include="TRAOD\CLN\Triangle_AABB_intersect.cpp" />
@@ -231,6 +231,9 @@
     <ClInclude Include="TRAOD\RMX\RMX_Struct.h" />
     <ClInclude Include="TRAOD\ZONE\ZONE_Functions.h" />
     <ClInclude Include="TRAOD\ZONE\ZONE_Struct.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Icon.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

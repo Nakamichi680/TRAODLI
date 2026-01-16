@@ -189,9 +189,6 @@
     <ClCompile Include="MATH\CalculateFaceNormal.cpp">
       <Filter>File di origine\math</Filter>
     </ClCompile>
-    <ClCompile Include="MATH\CLN_Write_Collisions.cpp">
-      <Filter>File di origine\TRAOD\CLN</Filter>
-    </ClCompile>
     <ClCompile Include="MA\MA_Parse_ShadingEngine.cpp">
       <Filter>File di origine\MA\Parse</Filter>
     </ClCompile>
@@ -200,6 +197,9 @@
     </ClCompile>
     <ClCompile Include="MA\MA_ConvertMeshToVertices2.cpp">
       <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\CLN_Write_Collisions.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -257,5 +257,10 @@
     <ClInclude Include="TRAOD\RMX\RMX_Struct.h">
       <Filter>File di intestazione\Structures</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Icon.rc">
+      <Filter>File di risorse</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>

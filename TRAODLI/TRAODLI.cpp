@@ -17,7 +17,7 @@ int main(int argc, char **argv)
 	chrono::steady_clock::time_point begin = chrono::steady_clock::now();
 	msgInit();
 	msg(msg::TGT::FILE_CONS, msg::TYP::OVR) << "Tomb Raider - The Angel of Darkness Level Importer by Nakamichi680\n";
-	msg(msg::TGT::FILE_CONS, msg::TYP::OVR) << "Version 0.251123\n";
+	msg(msg::TGT::FILE_CONS, msg::TYP::OVR) << "Version 0.251229\n";
 
 	msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << "Initializing IO";
 	if (!TRAODLI_IO_Init(argv))						// Se c'è qualsiasi errore in fase di avvio il programma termina

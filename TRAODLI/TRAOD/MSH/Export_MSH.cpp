@@ -77,7 +77,8 @@ bool Export_MSH (MA_IMPORT &MA, string layername)
 	}
 
 	mshname = mshname.append(".MSH");
-	string filename = makeUniqueFilename(mshname);
+	//string filename = makeUniqueFilename(mshname);
+	string filename = mshname;
 
 	msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << "Exporting layer " << layername << " to " << filename << ".";
 
