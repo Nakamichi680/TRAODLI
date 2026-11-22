@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Classes.h"
+#include "Misc_Functions.h"
 
 
 bool TRAODLI_IO_Init (char **argv)
@@ -12,6 +13,12 @@ bool TRAODLI_IO_Init (char **argv)
 
 	/////////////////////// PREPARAZIONE STRINGHE CARTELLE EXE/CLZ/GMX
 	string input(argv[1]);
+	if (TRAODLI_IO_InitLevel(input))				// Cartella di un livello estratto da TRAODLE o file GMX
+	{
+		GetModuleFileName(NULL, TRAODLI_IO.folder_exe_lpwstr, MAX);
+		TRAODLI_IO_InitConsole();
+		return true;
+	}
 	if (input.find("\\") == string::npos)			// Se non trova "\" nella stringa in ingresso significa che l'EXE e il MA sono nella stessa cartella
 	{
 		GetCurrentDirectory(MAX, TRAODLI_IO.folder_exe_lpwstr);											/*		C:\Cartella_EXE_MA				*/
@@ -59,9 +66,32 @@ bool TRAODLI_IO_Init (char **argv)
 	/////////////////////// PREPARAZIONE NOME CARTELLA OUTPUT
 	TRAODLI_IO.folder_output = TRAODLI_IO.folder_ma;
 	TRAODLI_IO.folder_output.append(TRAODLI_IO.ma_name);
+	{
+		// Scena in una sottocartella di un livello estratto da TRAODLE (<LEVEL>\Collisions\<LEVEL>_collisions.MA, ...):
+		// l'output va in <LEVEL>_TRAODLI accanto alla cartella del livello, come per l'importazione del livello intero
+		string folder = TRAODLI_IO.folder_ma.substr(0, TRAODLI_IO.folder_ma.size() - 1);			// ...\<LEVEL>\Sottocartella
+		size_t s1 = folder.find_last_of("\\");
+		size_t s2 = s1 == string::npos || s1 == 0 ? string::npos : folder.find_last_of("\\", s1 - 1);
+		if (s2 != string::npos)
+		{
+			string level = toUpper(folder.substr(s2 + 1, s1 - s2 - 1));
+			string level_folder = folder.substr(0, s1 + 1);
+			if (TRAODLI_IO.ma_name.compare(0, level.size(), level) == 0 &&
+				(GetFileAttributesA((level_folder + level + ".RMX").c_str()) != INVALID_FILE_ATTRIBUTES ||
+				 GetFileAttributesA((level_folder + level + ".CLN").c_str()) != INVALID_FILE_ATTRIBUTES))
+				TRAODLI_IO.folder_output = folder.substr(0, s2 + 1) + level + "_TRAODLI";
+		}
+	}
 	std::mbstowcs(TRAODLI_IO.folder_output_lpwstr, TRAODLI_IO.folder_output.c_str(), MAX);
 	TRAODLI_IO.folder_output.append("\\");
 
+	TRAODLI_IO_InitConsole();
+	return true;
+}
+
+
+void TRAODLI_IO_InitConsole ()
+{
 	/////////////////////// AVVIO INTERFACCIA GRAFICA UTENTE
 	GetConsoleTitle(TRAODLI_IO.Console_OldTitle, MAX_PATH);		// Legge il nome iniziale dalla barra della console. Serve per ripristinarlo quando il programma termina
 	SetConsoleTitle(TRAODLI_IO.Console_NewTitle);				// Imposta il nome del programma nella barra della console di Windows
@@ -75,5 +105,4 @@ bool TRAODLI_IO_Init (char **argv)
 	std::wcscpy(cfi.FaceName, L"Lucida Console");				// Seleziona il carattere Lucida Console (in questo momento non è ancora impostato!!!)
 	SetCurrentConsoleFontEx(GetStdHandle(STD_OUTPUT_HANDLE), FALSE, &cfi);		// Imposta dimensione caratteri e font
 	std::system("chcp 437 >nul");												// Imposta il codepage americano
-	return true;
 }

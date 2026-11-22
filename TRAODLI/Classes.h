@@ -35,6 +35,7 @@ enum class DDSType {DXT1, DXT3, DXT5};
 							SKIN};*/
 //enum class AoDBlendingType {NORMAL, SUBTRACT, OVERLAY};
 enum class MaterialType {LAMBERT, PHONG, BLINN};
+enum class InputType {MA, GMX, LEVEL};					// Tipo di input: scena Maya ASCII, file GMX (test), cartella di livello estratta da TRAODLE
 
 
 class TRAODLI_IO_CLASS {
@@ -50,6 +51,10 @@ public:
 	string ma_name;										// Nome del file Maya ASCII senza estensione
 	LPWSTR folder_temp_lpwstr = new TCHAR[MAX];			// Cartella temporanea di lavoro per le varie subroutines
 	string folder_temp;									// Cartella temporanea di lavoro per le varie subroutines con backslash \ alla fine del nome
+	InputType input = InputType::MA;					// Tipo di input
+	string level;										// Nome del livello in maiuscolo (input GMX e LEVEL)
+	string folder_level;								// Cartella del livello estratto da TRAODLE con backslash \ alla fine del nome (input LEVEL)
+	string file_gmx;									// GMX in ingresso (input GMX) o GMX originale accanto alla cartella del livello (input LEVEL, puo' non esistere)
 };
 
 
@@ -329,4 +334,5 @@ public:
 	XYZ p3;
 	XYZ normal;
 	unsigned int attribute;
+	unsigned int set = 0;				// Set di collisioni (campo "padding" delle TLIST): mesh <LIVELLO>_CollisionMap_Set<N>, 0 = sempre attivo
 };

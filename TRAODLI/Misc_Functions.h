@@ -4,6 +4,8 @@
 
 
 bool TRAODLI_IO_Init (char **argv);
+bool TRAODLI_IO_InitLevel (const string &input);				// Input cartella di livello o GMX (TRAODLI_IO_InitLevel.cpp)
+void TRAODLI_IO_InitConsole ();									// Titolo, font e codepage della console
 int Fatal_Error_Terminate ();
 void ExportOBJ (string filename, Mesh m);
 signed char convertFloatToSignedByte (float value);				// Converte un float nel range -1/1 in un signed byte -127/127

@@ -195,7 +195,7 @@ void subdivideOctree(OctreeNode* node,
 					float minOctantSize)
 {
 	// Condizioni di terminazione
-	if (node->depth >= maxDepth || node->triangleIndices.size() <= maxTrianglesPerNode || node->bounds.getMaxSize() <= minOctantSize)
+	if (node->depth >= maxDepth || node->triangleIndices.size() <= maxTrianglesPerNode || min(min(node->bounds.maxX - node->bounds.minX, node->bounds.maxY - node->bounds.minY), node->bounds.maxZ - node->bounds.minZ) < 2 * minOctantSize)	// Come gli originali: un nodo si divide solo se il lato minimo dei figli resta >= minOctantSize
 		return;
 
 	// Calcola i centri per la suddivisione
@@ -308,6 +308,13 @@ void depthFirstTraversal(OctreeNode* node, vector<OctreeNode*>& nodeList)
 			depthFirstTraversal(node->children[i], nodeList);
 }
 
+// TLIST in costruzione: intestazione del file (CLN_TLIST senza il primo indice) + indici dei triangoli
+struct CLN_TLIST_BUILD
+{
+	CLN_TLIST header;
+	vector<uint16_t> indices;
+};
+
 // Funzione principale
 bool CLN_Write_Collisions(const vector<AOD_CollisionTriangle>& triangles,
 	ostringstream &COLLISIONS_DATA,
@@ -353,7 +360,7 @@ bool CLN_Write_Collisions(const vector<AOD_CollisionTriangle>& triangles,
 	for (size_t i = 0; i < triangles.size(); i++)
 		sortedTriangles.push_back({ triangles[i], static_cast<uint16_t>(i) });
 
-	sort(sortedTriangles.begin(), sortedTriangles.end(), [](const auto& a, const auto& b) { return a.first.attribute < b.first.attribute; });
+	sort(sortedTriangles.begin(), sortedTriangles.end(), [](const auto& a, const auto& b) { return a.first.set != b.first.set ? a.first.set < b.first.set : a.first.attribute < b.first.attribute; });
 
 	// Crea una mappa dal vecchio indice al nuovo
 	map<uint16_t, uint16_t> indexRemap;
@@ -366,7 +373,7 @@ bool CLN_Write_Collisions(const vector<AOD_CollisionTriangle>& triangles,
 		clnTriangles.push_back(convertTriangleToCLN(pair.first));
 
 	// 7. Crea le TLIST solo per i nodi foglia
-	vector<vector<CLN_TLIST>> nodeTLists(nodeList.size());
+	vector<vector<CLN_TLIST_BUILD>> nodeTLists(nodeList.size());
 
 	for (size_t nodeIdx = 0; nodeIdx < nodeList.size(); nodeIdx++)
 	{
@@ -376,21 +383,21 @@ bool CLN_Write_Collisions(const vector<AOD_CollisionTriangle>& triangles,
 		if (!node->isLeaf()) continue;
 
 		// Rimappa gli indici e raggruppa per attribute
-		map<uint32_t, vector<uint16_t>> attributeGroups;
+		map<pair<uint32_t, uint32_t>, vector<uint16_t>> attributeGroups;		// Chiave: (set, attribute)
 		for (uint16_t oldIdx : node->triangleIndices)
 		{
 			uint16_t newIdx = indexRemap[oldIdx];
 			uint32_t attr = clnTriangles[newIdx].attribute;
-			attributeGroups[attr].push_back(newIdx);
+			attributeGroups[make_pair((uint32_t)sortedTriangles[newIdx].first.set, attr)].push_back(newIdx);
 		}
 
 		// Crea le TLIST ordinate per attribute crescente
 		for (const auto& group : attributeGroups)
 		{
-			CLN_TLIST tlist;
-			tlist.attribute = group.first;
-			tlist.padding = 0;
-			tlist.nIndices = static_cast<uint16_t>(group.second.size());
+			CLN_TLIST_BUILD tlist;
+			tlist.header.attribute = group.first.second;
+			tlist.header.padding = static_cast<uint16_t>(group.first.first);		// Set di collisioni (bit di gcolEnableSet)
+			tlist.header.nIndices = static_cast<uint16_t>(group.second.size());
 			tlist.indices = group.second;
 			nodeTLists[nodeIdx].push_back(tlist);
 		}
@@ -410,7 +417,7 @@ bool CLN_Write_Collisions(const vector<AOD_CollisionTriangle>& triangles,
 		{
 			tlistOffsets[i] = currentTListOffset;
 			for (const auto& tlist : nodeTLists[i])
-				currentTListOffset += 8 + tlist.nIndices * 2; // 4+2+2 + n*2
+				currentTListOffset += 8 + tlist.header.nIndices * 2; // 4+2+2 + n*2
 		}
 
 	// 9. Scrivi il blocco OCTREE
@@ -483,9 +490,9 @@ bool CLN_Write_Collisions(const vector<AOD_CollisionTriangle>& triangles,
 	for (size_t i = 0; i < nodeList.size(); i++)
 		for (const auto& tlist : nodeTLists[i])
 		{
-			COLLISIONS_DATA.write(reinterpret_cast<const char*>(&tlist.attribute), 4);
-			COLLISIONS_DATA.write(reinterpret_cast<const char*>(&tlist.padding), 2);
-			COLLISIONS_DATA.write(reinterpret_cast<const char*>(&tlist.nIndices), 2);
+			COLLISIONS_DATA.write(reinterpret_cast<const char*>(&tlist.header.attribute), 4);
+			COLLISIONS_DATA.write(reinterpret_cast<const char*>(&tlist.header.padding), 2);
+			COLLISIONS_DATA.write(reinterpret_cast<const char*>(&tlist.header.nIndices), 2);
 			for (uint16_t idx : tlist.indices)
 				COLLISIONS_DATA.write(reinterpret_cast<const char*>(&idx), 2);
 		}

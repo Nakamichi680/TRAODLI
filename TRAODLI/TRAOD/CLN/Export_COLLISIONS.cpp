@@ -24,42 +24,15 @@ bool Export_COLLISIONS (MA_IMPORT &MA, string layername)
 	msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << "Exporting layer " << layername << " to " << filename << ".";
 
 
-	// Prepara la lista dei triangoli
-	vector <AOD_CollisionTriangle> TriangleList
-		;
-	for (unsigned int m = 0; m < MA.Mesh.size(); m++)
-		if (MA.Mesh[m].layer == layername)					// Se la mesh corrente è associata al layer corrente, viene esportata
-		{
-			// Applica Points, scalature, rotazioni e traslazioni del transform legato alla mesh
-			MA_ApplyTransformsToMesh(MA, m);
-
-
-			// Legge le facce della mesh ed esporta i triangoli delle collisioni
-			if (!CLN_MeshToTriangles(MA.Mesh[m], MA.ShadingEngine, TriangleList))
-			{
-				msg(msg::TGT::FILE_CONS, msg::TYP::ERR) << "Error while reading mesh: " << MA.Mesh[m].name << ". Skipping...";
-				continue;
-			}
-		}
-
-	// La funzione termina se non è stato trovato nemmeno un triangolo
-	if (TriangleList.size() == 0)
-	{
-		msg(msg::TGT::FILE_CONS, msg::TYP::ERR) << levelname << " collision triangle list is empty. Nothing will be exported.";
-		return false;
-	}
-
-
-	// Scrittura dati raw
-	ostringstream COLLISIONS_DATA;
-	if (!CLN_Write_Collisions(TriangleList,	COLLISIONS_DATA, 10, 30, 260.0f))
+	// Triangoli, attributi e octree
+	vector <char> data;
+	if (!CLN_BuildFromScene(MA, layername, data))
 		return false;
 
 
 	// Creazione file di output
-	fstream output;											// File di output
-	output.open(filename, fstream::in | fstream::out | fstream::binary | fstream::trunc);
-	output << COLLISIONS_DATA.str();
+	ofstream output(filename, ios::binary);
+	output.write(data.data(), data.size());
 	output.close();
 
 	msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << "Layer " << layername << " exported succesfully.";

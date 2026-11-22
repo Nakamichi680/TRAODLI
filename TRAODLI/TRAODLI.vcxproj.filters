@@ -46,6 +46,42 @@
     <Filter Include="File di origine\TRAOD\MSH">
       <UniqueIdentifier>{03cef94b-9462-4696-9b51-d1782a1ca7c4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="File di origine\TRAOD\GMX">
+      <UniqueIdentifier>{ad41afc8-aeb4-4bdf-9e90-5dad621b1d53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\LEVEL">
+      <UniqueIdentifier>{35ee974b-f670-4c2d-80c7-4e7c516100f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\CSS">
+      <UniqueIdentifier>{dc4bf2e2-99c5-4bf3-b16f-38d102d67c33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\CAM">
+      <UniqueIdentifier>{90065cf7-8a0d-41be-a757-6b75edf557bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\EVX">
+      <UniqueIdentifier>{aeccbbeb-87ea-4dac-98d3-5e55ba653b1a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\RMX">
+      <UniqueIdentifier>{497dfd85-de67-450b-90a7-e1f9b6c59573}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\CHR">
+      <UniqueIdentifier>{27b351e6-fe07-4ebc-9be0-8de3dd6203b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TEXTURE">
+      <UniqueIdentifier>{edbfe485-d276-4afa-8dc5-f5382a98743e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\MAT">
+      <UniqueIdentifier>{5493c772-8de4-4ecd-b287-56c75f8a4ed1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\PRJ">
+      <UniqueIdentifier>{f9332dc5-1a44-488d-a225-42a5b0b80716}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\SCX">
+      <UniqueIdentifier>{c7acaa45-d56a-4b17-b36d-f200d8166439}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File di origine\TRAOD\CLZ">
+      <UniqueIdentifier>{182db8d0-7992-46b3-ab3e-c4f3b294e0fd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TRAODLI.cpp">
@@ -201,6 +237,123 @@
     <ClCompile Include="TRAOD\CLN\CLN_Write_Collisions.cpp">
       <Filter>File di origine\TRAOD\CLN</Filter>
     </ClCompile>
+    <ClCompile Include="AOD_HashNames.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="GetHashValue.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAODLI_IO_InitLevel.cpp">
+      <Filter>File di origine</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\GMX\GMX_Compare.cpp">
+      <Filter>File di origine\TRAOD\GMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\GMX\GMX_IsResident.cpp">
+      <Filter>File di origine\TRAOD\GMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\GMX\GMX_Read.cpp">
+      <Filter>File di origine\TRAOD\GMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\GMX\GMX_RoundTrip.cpp">
+      <Filter>File di origine\TRAOD\GMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\GMX\GMX_Write.cpp">
+      <Filter>File di origine\TRAOD\GMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\LEVEL\Import_Level.cpp">
+      <Filter>File di origine\TRAOD\LEVEL</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\LEVEL\LEVEL_GetFormat.cpp">
+      <Filter>File di origine\TRAOD\LEVEL</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Scene.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CSS\TXT_Write.cpp">
+      <Filter>File di origine\TRAOD\CSS</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CSS\CSS_Write.cpp">
+      <Filter>File di origine\TRAOD\CSS</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CAM\CBH_Write.cpp">
+      <Filter>File di origine\TRAOD\CAM</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\EVX\EVX_Write.cpp">
+      <Filter>File di origine\TRAOD\EVX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\CLN_GetAttributeName.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLN\CLN_Write.cpp">
+      <Filter>File di origine\TRAOD\CLN</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\RMX\RMX_Write.cpp">
+      <Filter>File di origine\TRAOD\RMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CHR\CHR_Write.cpp">
+      <Filter>File di origine\TRAOD\CHR</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CHR\CHR_Character.cpp">
+      <Filter>File di origine\TRAOD\CHR</Filter>
+    </ClCompile>
+    <ClCompile Include="TEXTURE\TEX_DXT.cpp">
+      <Filter>File di origine\TEXTURE</Filter>
+    </ClCompile>
+    <ClCompile Include="TEXTURE\TEX_Image.cpp">
+      <Filter>File di origine\TEXTURE</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CHR\TMT_Write.cpp">
+      <Filter>File di origine\TRAOD\CHR</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\MAT\MAT_Network.cpp">
+      <Filter>File di origine\TRAOD\MAT</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\MAT\MAT_Texture.cpp">
+      <Filter>File di origine\TRAOD\MAT</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\ZONE_Write.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="MA\MA_Strip.cpp">
+      <Filter>File di origine\MA</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\ZONE_Scene.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\MAT\MAT_TextureList.cpp">
+      <Filter>File di origine\TRAOD\MAT</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\ZONE\ZONE_Objects.cpp">
+      <Filter>File di origine\TRAOD\ZONE</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\RMX\RMX_AutoPortal.cpp">
+      <Filter>File di origine\TRAOD\RMX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\PRJ\PRJ_Project.cpp">
+      <Filter>File di origine\TRAOD\PRJ</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\SCX\AMX_Disassemble.cpp">
+      <Filter>File di origine\TRAOD\SCX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\SCX\AMX_Decompile.cpp">
+      <Filter>File di origine\TRAOD\SCX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\SCX\SMALL_Parse.cpp">
+      <Filter>File di origine\TRAOD\SCX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\SCX\SMALL_Compile.cpp">
+      <Filter>File di origine\TRAOD\SCX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\SCX\SMALL_Test.cpp">
+      <Filter>File di origine\TRAOD\SCX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\SCX\SCX_Write.cpp">
+      <Filter>File di origine\TRAOD\SCX</Filter>
+    </ClCompile>
+    <ClCompile Include="TRAOD\CLZ\CLZ_Write.cpp">
+      <Filter>File di origine\TRAOD\CLZ</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MA\MA_Classes.h">
@@ -256,6 +409,105 @@
     </ClInclude>
     <ClInclude Include="TRAOD\RMX\RMX_Struct.h">
       <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="AOD_HashNames.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="hash_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CAL\CAL_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CAL\POS_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CAL\XXX_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CAM\CAM_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CAM\CBH_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CHR\CHR_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CHR\TMS_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CHR\TMT_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CLZ\CLZ_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CSS\CSS_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\EVX\EVX_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\GMX\GMX_Classes.h">
+      <Filter>File di intestazione\Classes</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\GMX\GMX_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\GMX\GMX_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\LEVEL\LEVEL_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\SCX\SCX_Struct.h">
+      <Filter>File di intestazione\Structures</Filter>
+    </ClInclude>
+    <ClInclude Include="MA\MA_Scene.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CSS\CSS_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CAM\CAM_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\EVX\EVX_Messages.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\EVX\EVX_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\RMX\RMX_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CHR\CHR_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TEXTURE\TEX_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\MAT\MAT_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="MA\MA_Strip.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\ZONE\ZONE_Scene.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\PRJ\PRJ_Project.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\SCX\SCX_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\SCX\SMALL_Compiler.h">
+      <Filter>File di intestazione\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="TRAOD\CLZ\CLZ_Functions.h">
+      <Filter>File di intestazione\Functions</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

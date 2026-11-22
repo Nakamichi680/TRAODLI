@@ -5,6 +5,9 @@
 #include "TRAOD/CLN/CLN_Functions.h"
 #include "TRAOD/MSH/MSH_Functions.h"
 #include "Misc_Functions.h"
+#include "TRAOD/GMX/GMX_Functions.h"
+#include "TRAOD/LEVEL/LEVEL_Functions.h"
+#include "TRAOD/SCX/SMALL_Compiler.h"
 ofstream msg_file_stream;
 TRAODLI_IO_CLASS TRAODLI_IO;							// Classe Input/Output globale per TRAODLI
 D3DPRIMITIVETYPE primitiveType;
@@ -16,12 +19,42 @@ int main(int argc, char **argv)
 
 	chrono::steady_clock::time_point begin = chrono::steady_clock::now();
 	msgInit();
+	if (argc >= 4 && _stricmp(argv[1], "--build") == 0)					// Per il level editor: GMX / .GMX.CLZ della cartella del livello, senza console
+		return Build_Level(argv[2], argv[3]) ? 0 : 1;
+	if (argc >= 5 && _stricmp(argv[1], "--chr") == 0)					// Per il level editor: il CHR di Characters<NOME>.MA scritto in un file
+		return Write_CharacterFile(argv[2], argv[3], argv[4]) ? 0 : 1;
+	if (argc >= 4 && _stricmp(argv[1], "--make") == 0)					// Per il level editor: file del gioco (RMX, EVX, ...) scritti nella cartella del livello
+	{
+		vector <string> extensions;
+		for (int i = 3; i < argc; i++)
+			extensions.push_back(argv[i]);
+		return Make_LevelFiles(argv[2], extensions) ? 0 : 1;
+	}
+	if (argc > 1 && strlen(argv[1]) > 2 && _stricmp(argv[1] + strlen(argv[1]) - 2, ".p") == 0)	// Prova del compilatore Small su un sorgente .p (confronto con il .amx accanto)
+		return SMALL_TestFile(argv[1]) ? 0 : 1;
+	if (argc > 1 && strlen(argv[1]) > 4 && _stricmp(argv[1] + strlen(argv[1]) - 4, ".amx") == 0)
+		return SMALL_RegenerateSource(argv[1]) ? 0 : 1;
 	msg(msg::TGT::FILE_CONS, msg::TYP::OVR) << "Tomb Raider - The Angel of Darkness Level Importer by Nakamichi680\n";
 	msg(msg::TGT::FILE_CONS, msg::TYP::OVR) << "Version 0.251229\n";
 
 	msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << "Initializing IO";
 	if (!TRAODLI_IO_Init(argv))						// Se c'è qualsiasi errore in fase di avvio il programma termina
 		return Fatal_Error_Terminate();
+
+	if (TRAODLI_IO.input != InputType::MA)			// Cartella di un livello estratto da TRAODLE o test del GMX
+	{
+		bool ok = TRAODLI_IO.input == InputType::LEVEL ? Import_Level() : GMX_RoundTrip();
+		chrono::steady_clock::time_point end = chrono::steady_clock::now();
+		if (ok)
+			msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << green << "Operation completed in " << chrono::duration_cast<chrono::seconds>(end - begin).count() << " seconds." << dark_white;
+		else
+			msg(msg::TGT::FILE_CONS, msg::TYP::ERR) << "Operation completed with errors or differences.";
+		cout << endl;
+		system("pause");
+		SetConsoleTitle(TRAODLI_IO.Console_OldTitle);
+		msg_file_stream.close();
+		return ok ? 0 : 1;
+	}
 
 	msg(msg::TGT::FILE_CONS, msg::TYP::LOG) << "Reading file Maya ASCII: " << TRAODLI_IO.file_ma;
 	SetCurrentDirectory(TRAODLI_IO.folder_ma_lpwstr);		// Imposta la cartella di input come attiva
